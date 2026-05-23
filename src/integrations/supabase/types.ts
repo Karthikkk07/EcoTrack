@@ -14,7 +14,93 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      activities: {
+        Row: {
+          category: string
+          created_at: string
+          details: Json | null
+          emitted_kg: number
+          id: string
+          saved_kg: number
+          user_id: string
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          details?: Json | null
+          emitted_kg?: number
+          id?: string
+          saved_kg?: number
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          details?: Json | null
+          emitted_kg?: number
+          id?: string
+          saved_kg?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          current_streak: number
+          eco_points: number
+          email: string | null
+          id: string
+          last_activity_date: string | null
+        }
+        Insert: {
+          created_at?: string
+          current_streak?: number
+          eco_points?: number
+          email?: string | null
+          id: string
+          last_activity_date?: string | null
+        }
+        Update: {
+          created_at?: string
+          current_streak?: number
+          eco_points?: number
+          email?: string | null
+          id?: string
+          last_activity_date?: string | null
+        }
+        Relationships: []
+      }
+      quest_completions: {
+        Row: {
+          completed_date: string
+          created_at: string
+          id: string
+          points: number
+          quest_id: string
+          saved_kg: number
+          user_id: string
+        }
+        Insert: {
+          completed_date?: string
+          created_at?: string
+          id?: string
+          points?: number
+          quest_id: string
+          saved_kg?: number
+          user_id: string
+        }
+        Update: {
+          completed_date?: string
+          created_at?: string
+          id?: string
+          points?: number
+          quest_id?: string
+          saved_kg?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
