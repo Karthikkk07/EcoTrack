@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 export function LogActivityView({ userId, onLogged }: { userId: string; onLogged: () => void }) {
   const [tab, setTab] = useState<"transport" | "diet" | "digital" | "home">("transport");
+  type Details = Record<string, string | number | boolean>;
   const [miles, setMiles] = useState(10);
   const [transitInstead, setTransitInstead] = useState(false);
   const [meatMeals, setMeatMeals] = useState(0);
