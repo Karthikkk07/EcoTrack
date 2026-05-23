@@ -17,7 +17,7 @@ export function LogActivityView({ userId, onLogged }: { userId: string; onLogged
 
   const submit = async () => {
     setSaving(true);
-    let emitted = 0, saved = 0, details: Record<string, unknown> = {};
+    let emitted = 0, saved = 0; let details: Details = {};
     if (tab === "transport") {
       if (transitInstead) {
         saved = miles * FACTORS.transitSavingPerMile;
